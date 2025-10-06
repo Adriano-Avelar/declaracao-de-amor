@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="./assets/img/logo-site.png">
+  <title>Cartas para meu amor doce Jana</title>
+  <link rel="stylesheet" href="./assets/css/app.css" />
+  <script src="./assets/js/app.js" defer></script>
+</head>
+<body>
+  <audio id="bg-music">
+    <source src="assets/music/engenheiros-do-hawaii.mpeg" type="audio/ogg">
+    <source src="horse.mp3" type="audio/mpeg">
+  </audio>
+  
+  <script>
+    window.addEventListener('beforeunload', function() {
+      localStorage.setItem('musicPaused', 'true'); // Armazena o estado da música
+    });
+  </script>
+  
+  <div class="background-1"> <h1>Estamos juntos há...</h1>
+  <div id="resultado">Carregando...</div>
+
+  <script>
+    const dataInicio = new Date(2025, 3, 20, 0, 0, 0); // 20 de abril de 2025
+
+    function atualizarTempo() {
+      const agora = new Date();
+      const diffMs = agora - dataInicio;
+
+      const segundosTotais = Math.floor(diffMs / 1000);
+      const dias = Math.floor(segundosTotais / (60 * 60 * 24));
+      const horas = Math.floor((segundosTotais % (60 * 60 * 24)) / 3600);
+      const minutos = Math.floor((segundosTotais % 3600) / 60);
+      const segundos = segundosTotais % 60;
+
+      document.getElementById("resultado").innerHTML =
+        `${dias} dias<br>${horas} horas, ${minutos} minutos e ${segundos} segundos ❤️`;
+    }
+
+    // Atualiza a cada segundo
+    setInterval(atualizarTempo, 1000);
+    atualizarTempo(); // Chamada inicial imediata
+  </script></div>
+  <div class="background-2"></div>
+  <div class="background-3">
+    <div class="cta">
+      <button class="btn" id="yes">
+        <span class="btn-text-one">Siim</span>
+        <span class="btn-text-two">🥳🥰</span>
+      </button>
+      <button class="btn no" id="no">
+        <span class="btn-text-one">Não</span>
+        <span class="btn-text-two">😑</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    window.addEventListener('load', function () {
+      const audio = document.getElementById('bg-music');
+      const yesButton = document.getElementById('yes');
+      const noButton = document.getElementById('no');
+      const background2 = document.querySelector('.background-2');
+      
+      let alertShown = false; // Variável para verificar se o alerta já foi exibido
+
+      // Exibe um prompt para o nome do usuário
+      const username = prompt("Digite seu nome:");
+
+      if (username === null || username.trim() === "" || username.trim() !== "jana") {
+        // Usuário não forneceu o nome correto, redireciona para a página especificada
+        window.location.href = 'https://www.dicio.com.br/enxerido/';
+      } else {
+        // Usuário forneceu o nome correto
+        // Exibe uma caixa de confirmação com SweetAlert2
+        Swal.fire({
+          title: 'Antes de começar',
+          text: 'Você é linda demais. Te amo!',
+          icon: 'info',
+          confirmButtonText: 'OK'
+        }).then(() => {
+          audio.play().catch(error => {
+            console.log("Autoplay bloqueado pelo navegador. O usuário precisa interagir.");
+          });
+          console.log("Nome fornecido e confirmação recebida.");
+        });
+      }
+
+      noButton.addEventListener('click', function () {
+        Swal.fire({
+          title: 'Ei!',
+          text: 'Não é pra apertar aqui não...O enxerimento chegou ai e parou 😑',
+          icon: 'warning',
+          confirmButtonText: 'OK'
+        });
+      });
+
+      // Event listener para o hover sobre a div com a classe 'background-2'
+      background2.addEventListener('mouseover', function () {
+        if (!alertShown) { // Verifica se o alerta já foi exibido
+          Swal.fire({
+            title: 'Oi meu amor!',
+            html: `Quero que saiba o quanto você é especial para mim... 💖`,
+            icon: 'success',
+            showCloseButton: true,
+            confirmButtonText: '🥰'
+          });
+          alertShown = true; // Marca que o alerta foi exibido
+        }
+      });
+
+      // Verifica se a música deve ser pausada
+      if (localStorage.getItem('musicPaused') === 'true') {
+        audio.pause(); // Pausa a música
+        localStorage.removeItem('musicPaused'); // Remove a chave após usá-la
+      }
+    });
+  </script>
+
+</body>
+
+</html>
